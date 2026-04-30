@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESCONFIADO | Juego de Cartas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-overlay">
+        <div class="login-card">
+            <h1>DESCONFIADO</h1>
+            
+            <div class="login-container">
+                <div class="login-form">
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Ingresa tu nombre para unirte a la mesa</p>
+                    <input type="text" id="username-input" placeholder="Nombre de jugador" maxlength="15">
+                    <button id="join-btn" style="width: 100%;">Unirse al Juego</button>
+                </div>
+
+                <div class="game-guide">
+                    <h3>¿Cómo jugar?</h3>
+                    <div class="guide-steps">
+                        <div class="step">
+                            <div class="step-icon">🃏</div>
+                            <div class="step-text">
+                                <strong>Reparto Total</strong>
+                                <p>Se reparten todas las cartas. Descarta cuartetos de inmediato.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon">🤫</div>
+                            <div class="step-text">
+                                <strong>Miente o Di la Verdad</strong>
+                                <p>Baja 1 o 2 cartas y declara su número. ¡No hace falta que coincidan!</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon">🤨</div>
+                            <div class="step-text">
+                                <strong>¡SOSPECHOSO!</strong>
+                                <p>Solo el siguiente puede dudar. Si te atrapan, recoges el pozo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Left Panel: Players -->
+        <div class="panel">
+            <h2 style="margin-bottom: 20px;">Jugadores</h2>
+            <div id="players-list">
+                <!-- Players will be added here -->
+            </div>
+
+            <h2 style="margin-top: 30px; margin-bottom: 20px; font-size: 1.2rem; color: var(--text-secondary);">Cuartetos Completados</h2>
+            <div id="quartets-history" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                <!-- Discarded quartets will appear here -->
+            </div>
+            
+            <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+                <button id="restart-game-btn" style="background: var(--danger); display: none;">🔄 Reiniciar Partida</button>
+                <button id="change-name-btn" style="background: rgba(255,255,255,0.05); font-size: 0.8rem; padding: 10px;">👤 Cambiar Nombre</button>
+                <button id="start-game-btn" disabled style="width: 100%;">Iniciar Partida</button>
+            </div>
+        </div>
+
+        <!-- Center: Game Board -->
+        <div class="game-area">
+            <div class="status-bar" id="game-status">Esperando jugadores...</div>
+            
+            <div class="pile-container">
+                <div class="pile" id="main-pile">🃏</div>
+                <div class="pile-count" id="pile-count">Cartas: 0</div>
+            </div>
+
+            <div class="interaction-area">
+                <div id="round-info"></div>
+                <div style="display: flex; justify-content: center; margin-bottom: 15px;">
+                    <button id="sort-btn" style="background: rgba(255,255,255,0.1); font-size: 0.8rem; padding: 8px 15px;">📊 Ordenar Mano</button>
+                </div>
+                <div class="controls" id="player-controls">
+                    <select id="declare-number" style="background: var(--card-bg); color: white; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
+                        <option value="A">As (A)</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="J">J (Sota)</option>
+                        <option value="Q">Q (Reina)</option>
+                        <option value="K">K (Rey)</option>
+                    </select>
+                    <button id="play-btn" disabled>Jugar Seleccionadas</button>
+                    <button id="doubt-btn" class="danger" disabled>¡SOSPECHOSO!</button>
+                </div>
+                <div class="hand-container" id="player-hand">
+                    <!-- Cards will be added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Chat -->
+        <div class="panel">
+            <h2 style="margin-bottom: 20px;">Chat en Vivo</h2>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message"><span class="name">Sistema:</span> ¡Bienvenido a Desconfiado!</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Escribe un mensaje...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="modal-icon" class="modal-icon">🃏</div>
+            <h2 id="modal-title">Aviso</h2>
+            <p id="modal-message">Mensaje del sistema...</p>
+            <button id="modal-close">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Voting Overlay -->
+    <div id="voting-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="voting-title">¿Votación?</h2>
+            <p id="voting-message">Alguien quiere reiniciar...</p>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button id="vote-yes-btn" style="flex: 1;">SÍ</button>
+                <button id="vote-no-btn" class="danger" style="flex: 1;">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
