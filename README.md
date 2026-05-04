@@ -1,6 +1,6 @@
-# 🃏 DESCONFIADO | Juego de Cartas en Vivo
+# 🃏 DESCONFÍA-2 | Juego de Cartas en Vivo
 
-¡Bienvenido a **Desconfiado**! Un juego de cartas multijugador en tiempo real basado en el engaño, la estrategia y la velocidad. Desarrollado con **Node.js**, **Socket.io** y una interfaz moderna con **Vanilla CSS**.
+¡Bienvenido a **Desconfía-2**! Un juego de cartas multijugador en tiempo real basado en el engaño, la estrategia y la velocidad. Desarrollado con **Node.js**, **Socket.io** y una interfaz moderna con **Vanilla CSS**.
 
 ## 🚀 Características
 
@@ -41,7 +41,7 @@ Ser el primero en quedarse sin cartas en la mano.
 - Si tienes 4 cartas del mismo número, se descartan automáticamente al pozo.
 - En tu turno, debes bajar 1 o 2 cartas y declarar su número (ej: "Dos Reyes").
 - **El Engaño**: No es obligatorio que las cartas que bajas coincidan con lo que declaras. ¡Puedes mentir!
-- **¡SOSPECHOSO!**: Únicamente el jugador siguiente puede dudar. Si duda y mentiste, recoges todo el pozo. Si duda y dijiste la verdad, él recoge todo el pozo.
+- **¡DESCONFÍA!**: Únicamente el jugador siguiente puede dudar. Si duda y mentiste, recoges todo el pozo. Si duda y dijiste la verdad, él recoge todo el pozo.
 
 ## 💻 Tecnologías Utilizadas
 
